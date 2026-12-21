@@ -16,6 +16,8 @@ export type Book = {
   rating?: { value: number; count: number };
   pages?: number;
   published?: string;
+  /** Paperback price in naira, sold direct with delivery. Leave out to hide "Add to bag". */
+  price?: number;
 };
 
 export const books: Book[] = [
@@ -33,6 +35,7 @@ export const books: Book[] = [
     rating: { value: 5, count: 1 },
     pages: 290,
     published: "September 23, 2026",
+    price: 30000,
   },
   {
     slug: "black-widow-the-queens-reckoning",
@@ -57,6 +60,7 @@ export const books: Book[] = [
     rating: { value: 5, count: 3 },
     pages: 134,
     published: "January 6, 2026",
+    price: 20000,
   },
 ];
 

@@ -1,6 +1,10 @@
-import type { Metadata } from "next";
-import { Cormorant_Garamond, Inter } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Cinzel, Cormorant_Garamond, Source_Serif_4 } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
+import { BagProvider } from "@/components/bag/BagProvider";
+import { BagDrawer } from "@/components/bag/BagDrawer";
+import { SiteHeader } from "@/components/SiteHeader";
+import { SiteFooter } from "@/components/SiteFooter";
 import "./globals.css";
 
 const cormorant = Cormorant_Garamond({
@@ -10,8 +14,15 @@ const cormorant = Cormorant_Garamond({
   style: ["normal", "italic"],
 });
 
-const inter = Inter({
-  variable: "--font-inter",
+// Body text: a book serif, not a default UI sans.
+const body = Source_Serif_4({
+  variable: "--font-body",
+  subsets: ["latin"],
+});
+
+// Wordmark only, to echo the lettering on her covers.
+const cinzel = Cinzel({
+  variable: "--font-cinzel",
   subsets: ["latin"],
 });
 
@@ -23,7 +34,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: "Dakkylove | Dark romance, mystery and suspense",
   description:
-    "Books by Dakkylove: Black Widow: The Widow's Curse and The Queen and the Lycan. Stories of power, betrayal, loyalty and love that meets darkness.",
+    "Books by Dakkylove: Black Widow: The Widow's Curse and The Queen and the Lycan. Order the paperbacks with delivery across Nigeria.",
   openGraph: {
     title: "Dakkylove | Where love meets darkness",
     description:
@@ -32,21 +43,24 @@ export const metadata: Metadata = {
   },
 };
 
-// Applies the saved or system theme before first paint, so there is no flash.
-const themeScript = `(function(){try{var t=localStorage.getItem('theme');if(t!=='light'&&t!=='dark'){t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'}document.documentElement.dataset.theme=t}catch(e){}})()`;
+export const viewport: Viewport = {
+  themeColor: "#0b0909",
+  viewportFit: "cover",
+};
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      suppressHydrationWarning
-      className={`${cormorant.variable} ${inter.variable} h-full antialiased`}
+      className={`${cormorant.variable} ${body.variable} ${cinzel.variable} h-full antialiased`}
     >
-      <head>
-        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
-      </head>
-      <body className="min-h-full flex flex-col font-sans">
-        {children}
+      <body className="flex min-h-full flex-col font-sans">
+        <BagProvider>
+          <SiteHeader />
+          <div className="flex flex-1 flex-col">{children}</div>
+          <SiteFooter />
+          <BagDrawer />
+        </BagProvider>
         <Analytics />
       </body>
     </html>

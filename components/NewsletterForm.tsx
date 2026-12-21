@@ -9,9 +9,9 @@ export function NewsletterForm() {
 
   if (submitted) {
     return (
-      <p className="mt-8 text-sm text-muted" role="status">
-        Thank you. The mailing list opens soon. In the meantime, follow Dakkylove on Amazon
-        to hear about new releases.
+      <p className="mt-8 text-lg text-muted" role="status">
+        Thank you. The mailing list opens soon. In the meantime, follow Dakkylove on Amazon to
+        hear about new releases.
       </p>
     );
   }
@@ -22,7 +22,7 @@ export function NewsletterForm() {
         e.preventDefault();
         setSubmitted(true);
       }}
-      className="mx-auto mt-8 flex max-w-md flex-col gap-3 sm:flex-row"
+      className="mt-8 flex flex-col gap-3 sm:flex-row"
     >
       <label htmlFor="email" className="sr-only">
         Email address
@@ -31,14 +31,12 @@ export function NewsletterForm() {
         id="email"
         type="email"
         required
+        autoComplete="email"
         placeholder="Your email address"
-        className="h-12 flex-1 border border-line bg-surface px-4 text-sm text-ink placeholder:text-muted focus:border-accent focus:outline-none"
+        className="h-12 flex-1 rounded-[2px] border border-line bg-bg px-4 text-base text-ink placeholder:text-muted focus:border-gold focus:outline-none"
       />
-      <button
-        type="submit"
-        className="h-12 bg-gold px-8 text-sm font-semibold text-on-gold transition-opacity hover:opacity-90"
-      >
-        Subscribe
+      <button type="submit" className="btn-gold">
+        Sign up
       </button>
     </form>
   );

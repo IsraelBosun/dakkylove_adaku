@@ -1,67 +1,96 @@
 @import "tailwindcss";
 
-/* Dark is the default theme; [data-theme="light"] overrides it. */
+/* Dark only. Flat colours, thin rules, square corners: closer to a printed
+   book jacket than a tech landing page. No glows, gradients or blur. */
 :root {
-  --bg: #0d0c0c;
-  --surface: #141213;
-  --card: #110f10;
-  --cover: #1c1416;
-  --line: #2a2526;
-  --ink: #f2ede6;
-  --muted: #a8a29a;
-  --gold: #d4b06a;
-  --on-gold: #1a1514;
-  --accent: #c9a45c;
-  --quote: #d4b06a;
-  --shadow: #2a1418;
+  --bg: #0e0c0c;
+  --surface: #161313;
+  --line: #2e2828;
+  --ink: #f1ebe3;
+  --muted: #b3aaa1;
+  --gold: #cfae6e;
+  --on-gold: #17110e;
+  --blood: #b3262e;
+  --blood-bright: #d9464c;
   color-scheme: dark;
-}
-
-[data-theme="light"] {
-  --bg: #faf7f2;
-  --surface: #f3ebe0;
-  --card: #ffffff;
-  --cover: #1c1416;
-  --line: #e6ddd0;
-  --ink: #1a1514;
-  --muted: #5a524c;
-  --gold: #8a6420;
-  --on-gold: #ffffff;
-  --accent: #8a6420;
-  --quote: #8b2a2a;
-  --shadow: #ddcfbd;
-  color-scheme: light;
 }
 
 @theme inline {
   --color-bg: var(--bg);
   --color-surface: var(--surface);
-  --color-card: var(--card);
-  --color-jacket: var(--cover);
   --color-line: var(--line);
   --color-ink: var(--ink);
   --color-muted: var(--muted);
   --color-gold: var(--gold);
   --color-on-gold: var(--on-gold);
-  --color-accent: var(--accent);
-  --color-quote: var(--quote);
-  --color-shadow: var(--shadow);
-  --font-sans: var(--font-inter);
+  --color-blood: var(--blood);
+  --color-blood-bright: var(--blood-bright);
+  --font-sans: var(--font-body);
   --font-serif: var(--font-cormorant);
+  --font-display: var(--font-cinzel);
 }
 
 html {
   scroll-behavior: smooth;
+  -webkit-tap-highlight-color: transparent;
 }
 
 body {
   background: var(--bg);
   color: var(--ink);
-  transition: background-color 0.2s ease, color 0.2s ease;
 }
 
-/* Theme toggle shows the icon for the theme you would switch to. */
-[data-theme="light"] .icon-sun,
-:root:not([data-theme="light"]) .icon-moon {
-  display: none;
+::selection {
+  background: var(--blood);
+  color: #fff;
+}
+
+:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+
+@layer components {
+  .btn-gold {
+    display: inline-flex;
+    min-height: 3rem;
+    align-items: center;
+    justify-content: center;
+    border-radius: 2px;
+    background: var(--gold);
+    padding-inline: 1.5rem;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--on-gold);
+    transition: background-color 0.15s ease;
+  }
+  .btn-gold:hover {
+    background: #dcbd80;
+  }
+  .btn-gold:disabled {
+    opacity: 0.55;
+    pointer-events: none;
+  }
+  .btn-ghost {
+    display: inline-flex;
+    min-height: 3rem;
+    align-items: center;
+    justify-content: center;
+    border-radius: 2px;
+    border: 1px solid var(--muted);
+    padding-inline: 1.5rem;
+    font-size: 1rem;
+    color: var(--ink);
+    transition: border-color 0.15s ease, color 0.15s ease;
+  }
+  .btn-ghost:hover {
+    border-color: var(--gold);
+    color: var(--gold);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }
