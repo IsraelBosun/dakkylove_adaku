@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
 import { ClearBag } from "@/components/checkout/ClearBag";
+import { confirmPayment } from "@/lib/confirm-payment";
 import { REFERENCE_PATTERN, verifyTransaction, type VerifiedTransaction } from "@/lib/paystack";
 import { formatNaira } from "@/lib/shop";
 
@@ -68,6 +69,13 @@ async function OrderResult({ searchParams }: { searchParams: PageProps<"/order">
         retry
       />
     );
+  }
+
+  // Marks the order paid in Supabase and sends the emails (only the first time).
+  try {
+    await confirmPayment(tx);
+  } catch (err) {
+    console.error("Could not record payment:", err);
   }
 
   const order = ((tx.metadata as { order?: OrderMeta } | null)?.order ?? {}) as OrderMeta;

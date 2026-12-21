@@ -49,12 +49,37 @@ export type VerifiedTransaction = {
   amount: number;
   currency: string;
   paid_at: string | null;
+  channel?: string | null;
   customer: { email: string };
   metadata: unknown;
 };
 
 export function verifyTransaction(reference: string) {
   return call<VerifiedTransaction>(`/transaction/verify/${encodeURIComponent(reference)}`);
+}
+
+export type ListedTransaction = {
+  id: number;
+  status: string;
+  reference: string;
+  amount: number;
+  currency?: string;
+  paid_at: string | null;
+  created_at: string;
+  channel: string | null;
+  customer: { email: string; phone?: string | null };
+  metadata: unknown;
+};
+
+/** Newest first. Reads up to `maxPages` pages of 100. */
+export async function listTransactions(maxPages = 10) {
+  const all: ListedTransaction[] = [];
+  for (let page = 1; page <= maxPages; page++) {
+    const batch = await call<ListedTransaction[]>(`/transaction?perPage=100&page=${page}`);
+    all.push(...batch);
+    if (batch.length < 100) break;
+  }
+  return all;
 }
 
 export const REFERENCE_PATTERN = /^[A-Za-z0-9._=-]{1,100}$/;

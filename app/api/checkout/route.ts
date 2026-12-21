@@ -1,5 +1,6 @@
 import { randomUUID } from "node:crypto";
 import { parseOrder, totalsFor } from "@/lib/order";
+import { dbConfigured, insertPendingOrder } from "@/lib/orders-db";
 import { PaystackNotConfigured, initializeTransaction } from "@/lib/paystack";
 
 // Starts a Paystack payment for the reader's bag and returns the Paystack
@@ -15,6 +16,23 @@ export async function POST(request: Request) {
   const reference = `DKL-${Date.now().toString(36).toUpperCase()}-${randomUUID().slice(0, 6).toUpperCase()}`;
   const origin = process.env.SITE_URL ?? new URL(request.url).origin;
   const itemsText = totals.lines.map((l) => `${l.qty} x ${l.book.shortTitle}`).join(", ");
+
+  // Keep our own copy of the order. If Supabase is down, the payment still
+  // goes ahead: Paystack's metadata holds the same details.
+  if (dbConfigured()) {
+    try {
+      await insertPendingOrder({
+        reference,
+        amount: totals.total,
+        subtotal: totals.subtotal,
+        delivery: totals.delivery,
+        items: totals.lines.map((l) => ({ slug: l.book.slug, title: l.book.shortTitle, qty: l.qty, total: l.total })),
+        customer,
+      });
+    } catch (err) {
+      console.error("Could not save order to Supabase:", err);
+    }
+  }
 
   try {
     const tx = await initializeTransaction({

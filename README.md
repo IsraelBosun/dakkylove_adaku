@@ -37,6 +37,32 @@ How an order works:
 
 Each order's books, phone number and address appear on the transaction in the Paystack dashboard.
 
+## Admin (/admin)
+
+Set `ADMIN_PASSWORD` in `.env.local` (and in Vercel). Sign in at `/admin` to see money in (all
+time and this month), delivery fees, copies sold per book, Lagos vs outside Lagos, and every
+order with the customer's phone (call or WhatsApp), email and address. Tabs show paid,
+unfinished (opened Paystack but did not pay) and failed payments.
+
+Without Supabase, orders are read live from Paystack. With Supabase set up (below), orders come
+from the database and each paid order gets "Mark as sent" (emails the customer) and "Mark as
+delivered" buttons, plus a "To send" tab.
+
+## Supabase and email
+
+1. Create a free Supabase project. In SQL Editor, run `supabase/schema.sql` once.
+2. From Project Settings, API, copy the project URL and the `service_role` key into
+   `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY`.
+3. Gmail: turn on 2-Step Verification on the shop's Google account, create an App Password,
+   and put it in `GMAIL_APP_PASSWORD` (with `GMAIL_USER` set to that Gmail address).
+4. Once the site is live, set the Paystack webhook URL to
+   `https://<your-domain>/api/paystack/webhook` (Paystack, Settings, API Keys and Webhooks).
+
+When a payment succeeds the order is marked paid and two emails go out: a confirmation to the
+customer and an alert to `ORDER_ALERT_EMAIL`. This is triggered by the webhook, by the reader
+returning to `/order`, or by opening `/admin` (which checks Paystack for paid orders it missed).
+Each order's emails are sent once only.
+
 ## Where things live
 
 - `lib/books.ts`: book data (titles, blurbs, covers, Amazon links, paperback prices).

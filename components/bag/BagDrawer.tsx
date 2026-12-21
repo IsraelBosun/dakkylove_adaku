@@ -83,7 +83,7 @@ export function BagDrawer() {
                   />
                   <div className="flex min-w-0 flex-1 flex-col">
                     <p className="font-serif text-xl leading-tight text-ink">{book.shortTitle}</p>
-                    <p className="mt-1 text-sm text-muted">Paperback Â· {formatNaira(book.price)}</p>
+                    <p className="mt-1 text-sm text-muted">Paperback, {formatNaira(book.price)}</p>
                     <div className="mt-auto flex items-center justify-between pt-3">
                       <div className="flex items-center border border-line">
                         <button

@@ -1,10 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Cinzel, Cormorant_Garamond, Source_Serif_4 } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
-import { BagProvider } from "@/components/bag/BagProvider";
-import { BagDrawer } from "@/components/bag/BagDrawer";
-import { SiteHeader } from "@/components/SiteHeader";
-import { SiteFooter } from "@/components/SiteFooter";
 import "./globals.css";
 
 const cormorant = Cormorant_Garamond({
@@ -55,12 +51,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${cormorant.variable} ${body.variable} ${cinzel.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col font-sans">
-        <BagProvider>
-          <SiteHeader />
-          <div className="flex flex-1 flex-col">{children}</div>
-          <SiteFooter />
-          <BagDrawer />
-        </BagProvider>
+        {children}
         <Analytics />
       </body>
     </html>
