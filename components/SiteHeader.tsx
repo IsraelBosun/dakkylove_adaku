@@ -15,7 +15,7 @@ export function SiteHeader() {
             <ul className="flex items-center gap-7">
               {NAV_LINKS.map(([label, href]) => (
                 <li key={href}>
-                  <Link href={href} className="text-muted transition-colors hover:text-ink">
+                  <Link href={href} className="link-draw text-muted hover:text-ink">
                     {label}
                   </Link>
                 </li>

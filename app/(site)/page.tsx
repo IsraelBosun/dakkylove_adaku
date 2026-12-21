@@ -30,15 +30,18 @@ function Hero() {
     <section id="top" className="border-b border-line">
       <div className={`${container} grid items-center gap-10 pb-14 pt-8 md:grid-cols-[1.2fr_1fr] md:gap-16 md:py-24`}>
         <div className="order-2 md:order-1">
-          <p className="text-muted">Black Widow, Volume One. Out now.</p>
-          <h1 className="mt-4 font-serif text-[2.6rem] leading-[1.05] text-ink sm:text-6xl lg:text-7xl">
+          <p className="anim-rise text-muted">Black Widow, Volume One. Out now.</p>
+          <h1
+            className="anim-rise mt-4 font-serif text-[2.6rem] leading-[1.05] text-ink sm:text-6xl lg:text-7xl"
+            style={{ animationDelay: "90ms" }}
+          >
             Where love meets darkness, and every secret has a price.
           </h1>
-          <p className="mt-6 max-w-md text-lg leading-relaxed text-muted">
+          <p className="anim-rise mt-6 max-w-md text-lg leading-relaxed text-muted" style={{ animationDelay: "180ms" }}>
             Five husbands. A deadly legacy. A woman they feared. Dark romance, mystery and
             supernatural suspense from Dakkylove.
           </p>
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+          <div className="anim-rise mt-8 flex flex-col gap-3 sm:flex-row" style={{ animationDelay: "270ms" }}>
             <AddToBagButton
               slug={book.slug}
               label={`Order the paperback, ${formatNaira(book.price)}`}
@@ -48,13 +51,13 @@ function Hero() {
               Read on Kindle
             </a>
           </div>
-          <p className="mt-5 text-sm text-muted">
+          <p className="anim-rise mt-5 text-sm text-muted" style={{ animationDelay: "340ms" }}>
             Delivery {formatNaira(DELIVERY_FEES.lagos)} in Lagos, {formatNaira(DELIVERY_FEES.outside)} elsewhere in
             Nigeria. Pay by card, transfer or USSD through Paystack.
           </p>
         </div>
 
-        <div className="order-1 md:order-2">
+        <div className="anim-settle order-1 md:order-2">
           <BookCover
             cover={book.cover}
             alt={`Cover of ${book.title}`}
@@ -70,7 +73,7 @@ function Hero() {
 
 function BookRow({ book }: { book: SellableBook }) {
   return (
-    <article className="grid gap-6 py-10 sm:grid-cols-[160px_1fr] sm:gap-10 md:grid-cols-[200px_1fr]">
+    <article className="reveal grid gap-6 py-10 sm:grid-cols-[160px_1fr] sm:gap-10 md:grid-cols-[200px_1fr]">
       <BookCover
         cover={book.cover}
         alt={`Cover of ${book.title}`}
@@ -88,7 +91,7 @@ function BookRow({ book }: { book: SellableBook }) {
         <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-6">
           <span className="font-serif text-3xl tabular-nums text-ink">{formatNaira(book.price)}</span>
           <AddToBagButton slug={book.slug} className="btn-gold w-full sm:w-auto" />
-          <a href={book.kindleUrl} {...external} className="text-center text-muted underline underline-offset-4 hover:text-gold sm:text-left">
+          <a href={book.kindleUrl} {...external} className="link-draw self-center text-muted hover:text-gold sm:self-auto">
             Kindle edition
           </a>
         </div>
@@ -101,8 +104,8 @@ function Library() {
   return (
     <section id="books" className="scroll-mt-16 py-16 md:py-24">
       <div className={container}>
-        <h2 className={h2}>The books</h2>
-        <p className="mt-3 max-w-lg text-lg text-muted">
+        <h2 className={`reveal ${h2}`}>The books</h2>
+        <p className="reveal mt-3 max-w-lg text-lg text-muted">
           Order the paperbacks here and they are delivered to your door, anywhere in Nigeria.
         </p>
         <div className="mt-4 divide-y divide-line border-y border-line">
@@ -119,7 +122,7 @@ function Series() {
   return (
     <section id="series" className="scroll-mt-16 border-y border-line bg-surface py-16 md:py-24">
       <div className={`${container} grid items-center gap-12 md:grid-cols-[1fr_1fr]`}>
-        <div>
+        <div className="reveal">
           <h2 className={h2}>The Black Widow series</h2>
           <p className="mt-5 max-w-md text-lg leading-relaxed text-muted">
             They say every man who loves her dies. A world of secrets, consequences and the pursuit
@@ -131,7 +134,7 @@ function Series() {
           {blackWidowSeries.map((book, i) => {
             const available = book.status === "available";
             return (
-              <li key={book.slug}>
+              <li key={book.slug} className="reveal">
                 {available && book.cover ? (
                   <a href="#books" aria-label={`${book.title}, out now`}>
                     <BookCover cover={book.cover} alt={`Cover of ${book.title}`} sizes="(min-width: 768px) 240px, 45vw" />
@@ -163,9 +166,9 @@ function About() {
           height={450}
           alt="Portrait of the author Dakkylove"
           sizes="(min-width: 768px) 320px, 100vw"
-          className="aspect-square w-full max-w-[320px] object-cover"
+          className="reveal aspect-square w-full max-w-[320px] object-cover"
         />
-        <div>
+        <div className="reveal">
           <h2 className={h2}>About Dakkylove</h2>
           <p className="mt-5 max-w-2xl text-lg leading-relaxed text-muted">
             Dakkylove writes stories filled with suspense, passion, mystery and unexpected twists.
@@ -176,7 +179,7 @@ function About() {
             “Every story holds a secret, every heart has a battle, and every ending may be the
             beginning of something unexpected.”
           </blockquote>
-          <a href={AMAZON_STORE_URL} {...external} className="mt-8 inline-block text-muted underline underline-offset-4 hover:text-gold">
+          <a href={AMAZON_STORE_URL} {...external} className="link-draw mt-8 inline-block text-muted hover:text-gold">
             Follow Dakkylove on Amazon
           </a>
         </div>
@@ -189,7 +192,7 @@ function Newsletter() {
   return (
     <section id="newsletter" className="scroll-mt-16 border-t border-line py-16 md:py-24">
       <div className={container}>
-        <div className="max-w-2xl">
+        <div className="reveal max-w-2xl">
         <h2 className={h2}>Hear about new books first</h2>
         <p className="mt-4 text-lg text-muted">
           The Queen&apos;s Reckoning is on the way. Leave your email and you will hear when it is

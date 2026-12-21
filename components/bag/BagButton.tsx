@@ -17,7 +17,13 @@ export function BagButton() {
         <path d="M9 8V6.5a3 3 0 0 1 6 0V8" />
       </svg>
       <span className="text-sm tabular-nums" aria-hidden>
-        Bag{count > 0 ? ` (${count})` : ""}
+        Bag
+        {count > 0 && (
+          // Re-keyed on every change, so the count gives a small bump when a book is added.
+          <span key={count} className="anim-bump ml-1">
+            ({count})
+          </span>
+        )}
       </span>
     </button>
   );

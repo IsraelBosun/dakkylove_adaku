@@ -19,10 +19,14 @@ export function MobileBuyBar() {
   const visible = scrolled && !isOpen && ready;
   const hasItems = priced.count > 0;
 
-  if (!book || !visible) return null;
+  if (!book || !ready) return null;
 
   return (
-    <div className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-bg px-5 pb-[calc(0.75rem+env(safe-area-inset-bottom))] pt-3 md:hidden">
+    <div
+      className={`fixed inset-x-0 bottom-0 z-40 border-t border-line bg-bg px-5 pb-[calc(0.75rem+env(safe-area-inset-bottom))] pt-3 transition-transform duration-300 ease-out md:hidden ${visible ? "translate-y-0" : "translate-y-full"}`}
+      inert={!visible}
+      aria-hidden={!visible}
+    >
       <div className="flex items-center gap-4">
         <div className="min-w-0 flex-1">
           {hasItems ? (

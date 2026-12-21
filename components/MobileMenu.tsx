@@ -44,7 +44,8 @@ export function MobileMenu() {
       {mounted &&
         createPortal(
           <div
-            className={`fixed inset-0 z-[60] flex flex-col bg-bg md:hidden ${open ? "" : "hidden"}`}
+            className={`fixed inset-0 z-[60] flex flex-col bg-bg transition-[opacity,visibility] duration-300 ease-out md:hidden ${open ? "visible opacity-100" : "invisible opacity-0"}`}
+            inert={!open}
             role="dialog"
             aria-modal="true"
             aria-label="Menu"
@@ -63,12 +64,13 @@ export function MobileMenu() {
               </button>
             </div>
             <nav className="flex flex-col px-5 pt-4">
-              {NAV_LINKS.map(([label, href]) => (
+              {NAV_LINKS.map(([label, href], i) => (
                 <Link
                   key={href}
                   href={href}
                   onClick={() => setOpen(false)}
-                  className="border-b border-line py-5 font-serif text-3xl text-ink"
+                  className={`border-b border-line py-5 font-serif text-3xl text-ink transition-all duration-500 ease-out ${open ? "translate-x-0 opacity-100" : "-translate-x-3 opacity-0"}`}
+                  style={{ transitionDelay: open ? `${60 + i * 45}ms` : "0ms" }}
                 >
                   {label}
                 </Link>
