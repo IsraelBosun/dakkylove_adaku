@@ -51,7 +51,7 @@ export function MobileMenu() {
             aria-label="Menu"
           >
             <div className="flex h-16 items-center justify-between border-b border-line px-5">
-              <span className="font-display text-lg tracking-[0.12em] text-ink">DAKKYLOVE</span>
+              <span className="font-serif text-[1.9rem] italic leading-none text-ink">Dakkylove</span>
               <button
                 type="button"
                 onClick={() => setOpen(false)}

@@ -1,17 +1,35 @@
 @import "tailwindcss";
 
-/* Dark only. Flat colours, thin rules, square corners: closer to a printed
-   book jacket than a tech landing page. No glows, gradients or blur. */
+/* Editorial gothic: warm paper and ink, with deep wine as the accent and for
+   the occasional dark band. Flat colours, thin rules, square corners. No
+   glows, gradients or blur. "--gold" is the accent token (wine on paper,
+   gold on wine); the name is kept so every component follows it. */
 :root {
-  --bg: #0e0c0c;
-  --surface: #161313;
-  --line: #2e2828;
-  --ink: #f1ebe3;
-  --muted: #b3aaa1;
-  --gold: #cfae6e;
-  --on-gold: #17110e;
-  --blood: #b3262e;
-  --blood-bright: #d9464c;
+  --bg: #f6f0e7;
+  --surface: #ede4d7;
+  --line: #d8cab8;
+  --ink: #1d1114;
+  --muted: #5f5049;
+  --gold: #7a1626;
+  --on-gold: #fbf6ef;
+  --blood: #7a1626;
+  --blood-bright: #a3283a;
+  --wine: #2b0b12;
+  color-scheme: light;
+}
+
+/* A dark wine section. Re-themes the tokens inside it. */
+.band-wine {
+  --bg: var(--wine);
+  --surface: #361019;
+  --line: #522330;
+  --ink: #f6eadf;
+  --muted: #d6bdb0;
+  --gold: #d9b97f;
+  --on-gold: #2b0b12;
+  --blood-bright: #e58a95;
+  background: var(--bg);
+  color: var(--ink);
   color-scheme: dark;
 }
 
@@ -27,7 +45,6 @@
   --color-blood-bright: var(--blood-bright);
   --font-sans: var(--font-body);
   --font-serif: var(--font-cormorant);
-  --font-display: var(--font-cinzel);
 }
 
 html {
@@ -43,6 +60,11 @@ body {
 ::selection {
   background: var(--blood);
   color: #fff;
+}
+
+/* Arched frame, like a church window, for covers and the portrait. */
+.arch {
+  border-radius: 999px 999px 0 0;
 }
 
 :focus-visible {
@@ -65,7 +87,7 @@ body {
     transition: background-color 0.15s ease;
   }
   .btn-gold:hover {
-    background: #dcbd80;
+    background: color-mix(in srgb, var(--gold) 86%, white);
   }
   .btn-gold:disabled {
     opacity: 0.55;
@@ -168,13 +190,215 @@ body {
   animation: bump 0.35s var(--ease-out);
 }
 
-/* Content eases in once as it scrolls into view. CSS only; browsers without
-   scroll timelines just show it. */
-@supports (animation-timeline: view()) {
-  .reveal {
-    animation: rise linear both;
-    animation-timeline: view();
-    animation-range: entry 0% entry 30%;
+/* Scroll reveals. Each effect is an ordinary timed animation that waits,
+   paused on its first frame, until ScrollReveal marks it .is-in as it comes
+   into view; then it plays once. The "js" class is set before first paint,
+   so without JavaScript nothing waits and the page simply shows. */
+@keyframes rise-soft {
+  from {
+    opacity: 0;
+    transform: translateY(34px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.reveal {
+  animation: rise-soft 1.15s var(--ease-out) both;
+  animation-delay: var(--rd, 0ms);
+}
+.js .reveal:not(.is-in) {
+  animation-play-state: paused;
+}
+
+/* ---------- Editorial gothic motion ----------
+   Every effect animates *from* a hidden state, so with motion turned off the
+   page simply shows as finished. */
+
+/* Headline words rise out of a mask, one after another. */
+@keyframes word-up {
+  from {
+    transform: translateY(108%);
+  }
+  to {
+    transform: none;
+  }
+}
+.words .w {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  /* Room for descenders and italic overhang inside the mask. */
+  padding: 0 0.12em 0.12em 0;
+  margin: 0 -0.12em -0.12em 0;
+}
+.words .w > span {
+  display: inline-block;
+  animation: word-up 0.95s var(--ease-out) backwards;
+  animation-delay: calc(var(--d, 0ms) + var(--i, 0) * 60ms);
+}
+
+/* The ornament draws from the centre outwards. */
+@keyframes draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes jewel {
+  from {
+    opacity: 0;
+    transform: rotate(-90deg) scale(0.4);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.orn .orn-line {
+  stroke-dasharray: 1;
+}
+.orn .orn-gem {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.orn .orn-line {
+  animation: draw 1.2s var(--ease-out) backwards;
+  animation-delay: calc(var(--d, 0ms) + 250ms);
+}
+.orn .orn-gem {
+  animation: jewel 0.9s var(--ease-out) backwards;
+  animation-delay: var(--d, 0ms);
+}
+.orn .orn-dot {
+  animation: fade 0.6s ease backwards;
+  animation-delay: calc(var(--d, 0ms) + 750ms);
+}
+.js .orn-view:not(.is-in) * {
+  animation-play-state: paused;
+}
+
+/* Covers and the portrait are unveiled inside their arch, like a curtain
+   lifting, while the picture settles from a slight zoom. */
+@keyframes unveil {
+  from {
+    clip-path: inset(100% 0 0 0);
+    transform: scale(1.14);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+    transform: none;
+  }
+}
+.unveil-now img,
+.unveil-view img {
+  animation: unveil 1.4s cubic-bezier(0.7, 0, 0.2, 1) backwards;
+  animation-delay: var(--d, 0ms);
+}
+.unveil-now,
+.unveil-view {
+  animation: fade 1s ease backwards;
+  animation-delay: var(--d, 0ms);
+}
+.js .unveil-view:not(.is-in),
+.js .unveil-view:not(.is-in) img {
+  animation-play-state: paused;
+}
+
+/* The wine quote darkens word by word. */
+@keyframes ink-in {
+  from {
+    opacity: 0.12;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.ink-line .lw {
+  animation: ink-in 0.9s ease both;
+  animation-delay: calc(150ms + var(--i, 0) * 110ms);
+}
+.js .ink-line:not(.is-in) .lw {
+  animation-play-state: paused;
+}
+
+/* Rules under the series list draw across, one after another. */
+@keyframes rule {
+  from {
+    background-size: 0% 1px;
+  }
+  to {
+    background-size: 100% 1px;
+  }
+}
+.rule-draw > li {
+  background: linear-gradient(var(--line), var(--line)) 0 100% / 100% 1px no-repeat;
+  animation: rule 1.2s var(--ease-out) backwards;
+  animation-delay: calc(200ms + var(--i, 0) * 180ms);
+}
+.js .rule-draw:not(.is-in) > li {
+  animation-play-state: paused;
+}
+
+/* Hover: the picture leans in a touch, the frame darkens. */
+.arch-frame {
+  transition: border-color 0.4s var(--ease-out);
+}
+.arch-frame img {
+  transition: transform 0.9s var(--ease-out);
+}
+.arch-frame:hover {
+  border-color: var(--gold);
+}
+.arch-frame:hover img {
+  transform: scale(1.035);
+}
+
+/* Outline buttons fill with the accent from the bottom on hover. */
+@layer components {
+  .btn-ghost {
+    background-image: linear-gradient(var(--gold), var(--gold));
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+    background-size: 100% 0%;
+    transition-property: background-size, border-color, color, transform;
+    transition-duration: 0.35s;
+  }
+  .btn-ghost:hover {
+    background-size: 100% 100%;
+    border-color: var(--gold);
+    color: var(--on-gold);
+  }
+}
+
+@supports (animation-timeline: scroll()) {
+  /* The masthead wordmark tightens as the page scrolls. */
+  @keyframes masthead {
+    to {
+      transform: scale(0.84);
+    }
+  }
+  .masthead-mark {
+    transform-origin: left center;
+    animation: masthead linear both;
+    animation-timeline: scroll(root);
+    animation-range: 0 180px;
+  }
+  @media (min-width: 768px) {
+    .masthead-mark {
+      transform-origin: center;
+    }
   }
 }
 

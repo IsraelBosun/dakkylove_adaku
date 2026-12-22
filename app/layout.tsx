@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
-import { Cinzel, Cormorant_Garamond, Source_Serif_4 } from "next/font/google";
+import { Cormorant_Garamond, Source_Serif_4 } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
+import { ScrollReveal } from "@/components/ScrollReveal";
 import "./globals.css";
 
 const cormorant = Cormorant_Garamond({
@@ -13,12 +14,6 @@ const cormorant = Cormorant_Garamond({
 // Body text: a book serif, not a default UI sans.
 const body = Source_Serif_4({
   variable: "--font-body",
-  subsets: ["latin"],
-});
-
-// Wordmark only, to echo the lettering on her covers.
-const cinzel = Cinzel({
-  variable: "--font-cinzel",
   subsets: ["latin"],
 });
 
@@ -40,7 +35,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0b0909",
+  themeColor: "#f6f0e7",
   viewportFit: "cover",
 };
 
@@ -48,10 +43,17 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${cormorant.variable} ${body.variable} ${cinzel.variable} h-full antialiased`}
+      suppressHydrationWarning
+      className={`${cormorant.variable} ${body.variable}h-full antialiased`}
     >
+      <head>
+        {/* Before first paint: lets scroll animations wait until they are in view.
+            Without JavaScript this never runs and the page simply shows. */}
+        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
+      </head>
       <body className="flex min-h-full flex-col font-sans">
         {children}
+        <ScrollReveal />
         <Analytics />
       </body>
     </html>

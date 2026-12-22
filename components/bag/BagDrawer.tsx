@@ -32,7 +32,7 @@ export function BagDrawer() {
     <div className="fixed inset-0 z-[70]" inert={!isOpen} aria-hidden={!isOpen}>
       <div
         onClick={close}
-        className={`absolute inset-0 bg-black/70 transition-opacity duration-300 ${isOpen ? "opacity-100" : "pointer-events-none opacity-0"}`}
+        className={`absolute inset-0 bg-[#1d1114]/55 transition-opacity duration-300 ${isOpen ? "opacity-100" : "pointer-events-none opacity-0"}`}
       />
       <section
         role="dialog"

@@ -39,7 +39,10 @@ Each order's books, phone number and address appear on the transaction in the Pa
 
 ## Admin (/admin)
 
-Set `ADMIN_PASSWORD` in `.env.local` (and in Vercel). Sign in at `/admin` to see money in (all
+Sign in at `/admin/login` with an email and password. Admins are users in Supabase
+(Authentication > Users), and only emails listed in `ADMIN_EMAILS` (comma separated; defaults to
+adaogbonnaya@gmail.com) are let in. A sign-in lasts 90 days on that device. To add someone, create
+them in Supabase and add their email to `ADMIN_EMAILS` in Vercel. The dashboard shows money in (all
 time and this month), delivery fees, copies sold per book, Lagos vs outside Lagos, and every
 order with the customer's phone (call or WhatsApp), email and address. Tabs show paid,
 unfinished (opened Paystack but did not pay) and failed payments.

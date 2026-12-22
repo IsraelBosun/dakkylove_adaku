@@ -3,24 +3,33 @@
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { refresh } from "next/cache";
-import { ADMIN_COOKIE, ADMIN_MAX_AGE, makeSessionToken, passwordMatches, requireAdmin } from "@/lib/admin-auth";
+import {
+  ADMIN_COOKIE,
+  ADMIN_MAX_AGE,
+  authConfigured,
+  checkCredentials,
+  makeSessionToken,
+  requireAdmin,
+} from "@/lib/admin-auth";
 import { sendShippedNotice } from "@/lib/emails";
 import { setFulfilment } from "@/lib/orders-db";
 import { REFERENCE_PATTERN } from "@/lib/paystack";
 
-export type LoginState = { error?: string };
+export type LoginState = { error?: string; email?: string };
 
 export async function login(_prev: LoginState, formData: FormData): Promise<LoginState> {
-  if (!process.env.ADMIN_PASSWORD) {
-    return { error: "ADMIN_PASSWORD is not set on the server." };
+  const email = String(formData.get("email") ?? "");
+  if (!authConfigured()) {
+    return { error: "Sign-in is not set up on the server (Supabase settings are missing).", email };
   }
-  const input = String(formData.get("password") ?? "");
-  if (!passwordMatches(input)) {
-    // A short pause makes guessing the password slow.
+  const password = String(formData.get("password") ?? "");
+  const result = await checkCredentials(email, password);
+  if (!result.ok) {
+    // A short pause makes guessing slow.
     await new Promise((r) => setTimeout(r, 800));
-    return { error: "That password is not right." };
+    return { error: result.error, email };
   }
-  (await cookies()).set(ADMIN_COOKIE, makeSessionToken(), {
+  (await cookies()).set(ADMIN_COOKIE, makeSessionToken(result.email), {
     httpOnly: true,
     secure: process.env.NODE_ENV === "production",
     sameSite: "lax",

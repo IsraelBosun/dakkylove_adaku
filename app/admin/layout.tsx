@@ -11,8 +11,8 @@ export default function AdminLayout({ children }: LayoutProps<"/admin">) {
     <>
       <header className="border-b border-line">
         <div className="mx-auto flex h-14 w-full max-w-6xl items-center justify-between px-5 md:px-10">
-          <Link href="/admin" className="font-display tracking-[0.12em] text-ink">
-            DAKKYLOVE <span className="font-sans text-sm tracking-normal text-muted">admin</span>
+          <Link href="/admin" className="font-serif text-2xl italic text-ink">
+            Dakkylove <span className="font-sans text-sm not-italic text-muted">admin</span>
           </Link>
           <Link href="/" className="text-sm text-muted hover:text-ink">
             View site
